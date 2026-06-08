@@ -11,7 +11,7 @@ export default function About() {
       <div className={`${styles.grid} reveal`} ref={ref}>
         <div className={styles.photoCol}>
           <div className={styles.photoWrapper}>
-            <img src="/photo.jpg" alt="Laila Libourki" className={styles.photo} />
+            <img src={`${import.meta.env.BASE_URL}photo.jpg`} alt="Laila Libourki" className={styles.photo} />
             <div className={styles.photoBorder} />
             <div className={styles.photoAccent}>
               <div className={styles.num}>Junior</div>
