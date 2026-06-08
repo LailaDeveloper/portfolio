@@ -1,0 +1,61 @@
+.section {
+  padding: 7rem 3rem;
+  background: var(--surface);
+  position: relative;
+  z-index: 1;
+}
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 3.5rem;
+}
+.title em { font-style: normal; color: var(--accent); }
+.eduGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.eduCard {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.eduCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, transparent 50%, rgba(255,45,120,0.05) 50%);
+  pointer-events: none;
+}
+.eduCard:hover { border-color: rgba(255,45,120,0.35); transform: translateY(-4px); }
+.degree { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.eduTitle { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4; }
+.school { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+.year { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent2); }
+.certSection { margin-top: 4rem; }
+.certGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.certCard {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: all 0.4s;
+}
+.certCard:hover { border-color: rgba(0,255,178,0.35); transform: translateY(-3px); }
+.certIcon {
+  width: 40px; height: 40px;
+  min-width: 40px;
+  background: rgba(0,255,178,0.1);
+  border: 1px solid rgba(0,255,178,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.certName { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.4; }
+.certSource { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
+@media (max-width: 768px) { .section { padding: 5rem 1.5rem; } }
