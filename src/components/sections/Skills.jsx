@@ -3,28 +3,65 @@ import SectionLabel from '../ui/SectionLabel';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './Skills.module.css';
 
-function SkillCard({ icon, title, tags, delay }) {
-  const ref = useScrollReveal();
+const palette = ['accent', 'accent2', 'accent3'];
+
+function SkillCard({ icon, title, tags, delay, colorVar, side }) {
+  const [ref, visible] = useScrollReveal();
   return (
-    <div className={`${styles.card} reveal`} ref={ref} style={{ animationDelay: delay }}>
-      <div className={styles.icon}>{icon}</div>
-      <div className={styles.cardTitle}>{title}</div>
-      <div className={styles.tags}>
-        {tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}
+    <div
+      className={`${styles.card} ${styles[side]} reveal ${visible ? 'visible' : ''}`}
+      ref={ref}
+      style={{ animationDelay: delay, '--card-color': `var(--${colorVar})` }}
+    >
+      <div className={styles.hex}><span>{icon}</span></div>
+      <div className={styles.content}>
+        <h3 className={styles.cardTitle}>{title}</h3>
+        <ul className={styles.list}>
+          {tags.map(t => <li key={t}>{t}</li>)}
+        </ul>
+        <span className={styles.trace} aria-hidden="true">
+          <svg viewBox="0 0 24 20" className={styles.traceButterfly}>
+            <g className={styles.wingLeft}>
+              <path d="M12 10 C 7 1, 0 1, 0.5 7 C 1 13, 7 14, 12 10 Z" />
+            </g>
+            <g className={styles.wingRight}>
+              <path d="M12 10 C 17 1, 24 1, 23.5 7 C 23 13, 17 14, 12 10 Z" />
+            </g>
+            <line x1="12" y1="7" x2="12" y2="14" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+          </svg>
+        </span>
       </div>
     </div>
   );
 }
 
 export default function Skills() {
+  const left = [];
+  const right = [];
+  skills.forEach((s, i) => {
+    const entry = { ...s, colorVar: palette[i % palette.length] };
+    (i % 2 === 0 ? left : right).push(entry);
+  });
+
   return (
     <section id="skills" className={styles.section}>
       <SectionLabel>02 — Compétences</SectionLabel>
       <h2 className={styles.title}>Mon <em>arsenal</em> tech</h2>
-      <div className={styles.grid}>
-        {skills.map((s, i) => (
-          <SkillCard key={s.title} {...s} delay={`${i * 0.1}s`} />
-        ))}
+      <p className={styles.subtitle}>
+        Les technologies et outils que j'utilise pour concevoir, déployer et optimiser des applications modernes.
+      </p>
+      <div className={styles.constellation}>
+        <div className={styles.column}>
+          {left.map((s, i) => (
+            <SkillCard key={s.title} {...s} delay={`${i * 0.15}s`} side="left" />
+          ))}
+        </div>
+        <div className={styles.spine} aria-hidden="true" />
+        <div className={styles.column}>
+          {right.map((s, i) => (
+            <SkillCard key={s.title} {...s} delay={`${i * 0.15 + 0.1}s`} side="right" />
+          ))}
+        </div>
       </div>
     </section>
   );

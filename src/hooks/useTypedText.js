@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const phrases = [
   'Développeuse Java / Spring Boot',
   'Architecte REST API',
-  'Curieuse de Keycloak & Sécurité',
+  'Curieuse de sécurité applicative',
   'Passionnée CI/CD & DevOps',
   'React & Angular Developer',
 ];

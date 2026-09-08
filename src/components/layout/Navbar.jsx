@@ -1,4 +1,4 @@
-import LogoSVG from '../ui/LogoSVG';
+import { useActiveSection } from '../../hooks/useActiveSection';
 import styles from './Navbar.module.css';
 
 const links = [
@@ -10,12 +10,17 @@ const links = [
 ];
 
 export default function Navbar() {
+  const active = useActiveSection();
   return (
     <nav className={styles.nav}>
-      <div className={styles.logo}><LogoSVG size={72} /></div>
+      <div className={styles.logo}>
+        <img src={`${import.meta.env.BASE_URL}logo_laila.png`} alt="Laila Libourki" className={styles.logoImg} />
+      </div>
       <ul className={styles.links}>
         {links.map(l => (
-          <li key={l.href}><a href={l.href}>{l.label}</a></li>
+          <li key={l.href}>
+            <a href={l.href} className={active === l.href.slice(1) ? styles.active : undefined}>{l.label}</a>
+          </li>
         ))}
       </ul>
       <div className={styles.status}>

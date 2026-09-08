@@ -3,7 +3,8 @@ import Cursor from './components/layout/Cursor';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import FloatingBadge from './components/layout/FloatingBadge';
-import SplashScreen from './components/layout/SplashScreen';
+import IntroAnimation from './components/intro/IntroAnimation';
+import { useFirstVisit } from './hooks/useFirstVisit';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Skills from './components/sections/Skills';
@@ -13,11 +14,19 @@ import Contact from './components/sections/Contact';
 import './index.css';
 
 export default function App() {
-  const [splashDone, setSplashDone] = useState(false);
+  const { shouldPlay, markSeen } = useFirstVisit();
+  const [introActive, setIntroActive] = useState(shouldPlay);
 
   return (
     <>
-      {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
+      {introActive && (
+        <IntroAnimation
+          onDone={() => {
+            markSeen();
+            setIntroActive(false);
+          }}
+        />
+      )}
       <Cursor />
       <Navbar />
       <main style={{ position: 'relative', zIndex: 1 }}>

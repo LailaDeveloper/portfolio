@@ -10,7 +10,7 @@ const items = [
 
 export default function Contact() {
   return (
-    <section id="contact" className={styles.section}>
+    <section id="contact" className={`${styles.section} section-light`}>
       <SectionLabel>05 — Contact</SectionLabel>
       <div className={styles.grid}>
         <div>

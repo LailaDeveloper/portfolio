@@ -2,7 +2,7 @@
    SECTION
 ═══════════════════════════════════════ */
 .section {
-  padding: 7rem 3rem;
+  padding: 3rem 3rem 7rem;
   position: relative;
   z-index: 1;
 }
@@ -29,16 +29,17 @@
   position: relative;
 }
 .card:hover {
-  box-shadow: 0 4px 32px rgba(255,45,120,0.07);
+  box-shadow: 0 4px 32px var(--type-shadow, rgba(255,45,120,0.1));
 }
 
-/* Animated left accent bar */
+/* Animated left accent bar — tinted per experience type, echoing the
+   color-coded categories used across the rest of the site */
 .card::before {
   content: '';
   position: absolute;
   left: 0; top: 0; bottom: 0;
   width: 3px;
-  background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  background: var(--type-color, var(--accent));
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
@@ -62,21 +63,36 @@
 
 .left { display: flex; align-items: center; gap: 1.25rem; }
 
+/* Hexagon badge — same two-layer trick as the Skills hex icons
+   (colored shape + inset surface-colored panel) for a consistent
+   visual language across sections. */
 .badge {
-  width: 48px; height: 48px;
-  min-width: 48px;
+  position: relative;
+  width: 50px; height: 50px;
+  min-width: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
-  background: rgba(255,45,120,0.07);
-  border: 1px solid var(--border);
-  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  background: var(--type-color, var(--accent));
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  box-shadow: 0 6px 16px var(--type-shadow, rgba(255,45,120,0.18));
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  background: var(--surface);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+.badge span {
+  position: relative;
+  z-index: 1;
+  font-size: 1.25rem;
 }
 .header:hover .badge {
-  background: rgba(255,45,120,0.12);
-  border-color: rgba(255,45,120,0.3);
   transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 8px 22px var(--type-shadow, rgba(255,45,120,0.28));
 }
 
 .role {
@@ -86,7 +102,7 @@
   color: var(--text);
   transition: color 0.3s;
 }
-.header:hover .role { color: var(--accent2); }
+.header:hover .role { color: var(--type-color, var(--accent2)); }
 
 .company {
   font-family: var(--font-mono);
@@ -112,14 +128,30 @@
   text-align: right;
 }
 
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.projCount {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
 .type {
-  padding: 0.2rem 0.7rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 1px solid;
   text-align: center;
+  white-space: nowrap;
 }
 .typeFull  { color: var(--accent3); border-color: rgba(0,255,178,0.3);   background: rgba(0,255,178,0.05); }
 .typeIntern{ color: var(--accent2); border-color: rgba(123,97,255,0.3);  background: rgba(123,97,255,0.05); }
@@ -133,17 +165,22 @@
   flex-shrink: 0;
 }
 .arrowOpen { transform: rotate(90deg); }
-.header:hover .arrow { color: var(--accent); }
+.header:hover .arrow { color: var(--type-color, var(--accent)); }
 
-/* ── Accordion body ── */
+/* ── Accordion body ──
+   grid-template-rows 0fr→1fr animates to the content's real height
+   without the huge fixed max-height that caused a stale-paint bug
+   (blank area until scroll) in Chrome/WebKit. */
 .body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.7s cubic-bezier(0.4,0,0.2,1);
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s cubic-bezier(0.4,0,0.2,1);
 }
-.active .body { max-height: 3200px; }
+.active .body { grid-template-rows: 1fr; }
 
 .bodyInner {
+  min-height: 0;
+  overflow: hidden;
   padding: 0 1.75rem 1.75rem;
   border-top: 1px solid var(--border);
 }
@@ -206,7 +243,9 @@
   position: relative;
   height: 195px;
   overflow: hidden;
-  background: var(--surface2);
+  /* always dark: the placeholder grid/scanline decorations below are
+     white-on-dark and must stay legible regardless of the section theme */
+  background: #111D2B;
   flex-shrink: 0;
 }
 
@@ -470,7 +509,7 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding: 5rem 1.5rem; }
+  .section { padding: 2.5rem 1.5rem 5rem; }
   .header { flex-wrap: wrap; }
   .right { align-items: flex-start; }
   .grid { grid-template-columns: 1fr; }

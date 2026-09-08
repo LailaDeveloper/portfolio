@@ -11,6 +11,7 @@
   border-bottom: 1px solid var(--border);
 }
 .logo { display: flex; align-items: center; }
+.logoImg { height: 54px; width: auto; display: block; }
 .links {
   display: flex;
   gap: 2.5rem;
@@ -35,6 +36,8 @@
 }
 .links a:hover { color: var(--accent); }
 .links a:hover::after { width: 100%; }
+.links a.active { color: var(--accent); }
+.links a.active::after { width: 100%; }
 .status {
   display: flex;
   align-items: center;

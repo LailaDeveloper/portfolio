@@ -4,9 +4,9 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './Education.module.css';
 
 function EduCard({ degree, title, school, year, delay }) {
-  const ref = useScrollReveal();
+  const [ref, visible] = useScrollReveal();
   return (
-    <div className={`${styles.eduCard} reveal`} ref={ref} style={{ animationDelay: delay }}>
+    <div className={`${styles.eduCard} reveal ${visible ? 'visible' : ''}`} ref={ref} style={{ animationDelay: delay }}>
       <div className={styles.degree}>{degree}</div>
       <div className={styles.eduTitle}>{title}</div>
       <div className={styles.school}>{school}</div>
@@ -16,9 +16,9 @@ function EduCard({ degree, title, school, year, delay }) {
 }
 
 function CertCard({ icon, name, source, delay }) {
-  const ref = useScrollReveal();
+  const [ref, visible] = useScrollReveal();
   return (
-    <div className={`${styles.certCard} reveal`} ref={ref} style={{ animationDelay: delay }}>
+    <div className={`${styles.certCard} reveal ${visible ? 'visible' : ''}`} ref={ref} style={{ animationDelay: delay }}>
       <div className={styles.certIcon}>{icon}</div>
       <div>
         <div className={styles.certName}>{name}</div>

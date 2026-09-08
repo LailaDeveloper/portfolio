@@ -1,5 +1,5 @@
 .section {
-  padding: 7rem 3rem;
+  padding: 3rem 3rem 7rem;
   position: relative;
   z-index: 1;
 }
@@ -21,7 +21,7 @@
   display: inline-block;
   padding: 0.85rem 2rem;
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
@@ -36,7 +36,7 @@
   box-shadow: 0 0 30px rgba(0,255,178,0.3);
   transform: translateY(-2px);
 }
-.info { display: flex; flex-direction: column; gap: 1.5rem; }
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .item {
   display: flex;
   align-items: center;
@@ -60,6 +60,7 @@
 .itemLabel { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
 .itemValue { font-size: 0.88rem; color: var(--text); }
 @media (max-width: 768px) {
-  .section { padding: 5rem 1.5rem; }
+  .section { padding: 2.5rem 1.5rem 5rem; }
   .grid { grid-template-columns: 1fr; gap: 3rem; }
+  .info { grid-template-columns: 1fr; }
 }

@@ -1,8 +1,8 @@
 export const skills = [
   {
-    icon: '⚙️',
+    icon: '</>',
     title: 'Backend',
-    tags: ['Java', 'Spring Boot', 'RESTful APIs', 'Postman'],
+    tags: ['Java', 'Spring Boot', 'Spring Security', 'RESTful APIs', 'Postman'],
   },
   {
     icon: '🎨',
@@ -22,7 +22,7 @@ export const skills = [
   {
     icon: '🐳',
     title: 'Conteneurisation & CI/CD',
-    tags: ['Docker', 'Docker Compose', 'Docker Swarm', 'GitHub Actions', 'Git'],
+    tags: ['Docker', 'Docker Compose', 'Docker Swarm', 'GitHub Actions', 'Git/GitHub'],
   },
   {
     icon: '📐',

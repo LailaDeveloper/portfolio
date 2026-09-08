@@ -12,8 +12,27 @@
   --text: #E8F4FF;
   --muted: #5A7A96;
   --border: rgba(255,45,120,0.15);
+  /* fixed dark ink for text sitting directly on a bright accent surface
+     (buttons, chips) — must stay dark regardless of section theme */
+  --on-accent: #0B0E13;
   --font-head: 'Syne', sans-serif;
   --font-mono: 'Space Mono', monospace;
+}
+
+/* Light-themed section: alternates with the default dark sections so the
+   page reads as a clear light/dark rhythm instead of near-identical dark
+   shades. Overriding the custom properties here lets every existing rule
+   (which already reads var(--text)/var(--surface)/etc.) adapt for free. */
+section.section-light {
+  --bg: #F5F5F1;
+  --surface: #FFFFFF;
+  --surface2: #EAE8E1;
+  --text: #14171C;
+  --muted: #585F6B;
+  --border: rgba(20, 20, 30, 0.1);
+  --accent3: #0B8C7F;
+  background: var(--bg);
+  color: var(--text);
 }
 
 html { scroll-behavior: smooth; }
@@ -29,15 +48,7 @@ a { color: inherit; text-decoration: none; }
 
 @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
 @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
-@keyframes scrollAnim {
-  0%{transform:scaleY(0);transform-origin:top}
-  50%{transform:scaleY(1);transform-origin:top}
-  51%{transform:scaleY(1);transform-origin:bottom}
-  100%{transform:scaleY(0);transform-origin:bottom}
-}
 @keyframes borderPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
-@keyframes glitch1 { 0%,94%,100%{transform:translateX(0)} 95%{transform:translateX(-4px)} 97%{transform:translateX(4px)} }
-@keyframes glitch2 { 0%,94%,100%{transform:translateX(0)} 95%{transform:translateX(4px)} 97%{transform:translateX(-4px)} }
 
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }

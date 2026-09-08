@@ -4,6 +4,14 @@ import SectionLabel from '../ui/SectionLabel';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './Experience.module.css';
 
+// Accent color per experience type — echoes the color-coded categories
+// used throughout the rest of the site (Skills' hex icons, etc.)
+const TYPE_STYLES = {
+  full: { color: 'var(--accent3)', shadow: 'rgba(0,255,178,0.18)' },
+  intern: { color: 'var(--accent2)', shadow: 'rgba(123,97,255,0.18)' },
+  first: { color: '#f59e0b', shadow: 'rgba(245,158,11,0.18)' },
+};
+
 // Gradient theme per project slot (cycles if more than 5 projects)
 const THEMES = [
   { bg: 'linear-gradient(145deg,#0a0f1a 0%,#1a1035 100%)', scanColor: 'rgba(123,97,255,0.8)' },
@@ -123,18 +131,24 @@ function ProjectCard({ project, index, open }) {
 /* ── Experience accordion card ── */
 function ExpCard({ exp }) {
   const [open, setOpen] = useState(exp.defaultOpen);
-  const ref = useScrollReveal();
+  const [ref, visible] = useScrollReveal();
 
   const typeClass =
     exp.type === 'full' ? styles.typeFull :
     exp.type === 'first' ? styles.typeFirst :
     styles.typeIntern;
+  const typeStyle = TYPE_STYLES[exp.type] ?? TYPE_STYLES.intern;
+  const projectCount = exp.projects.length;
 
   return (
-    <div className={`${styles.card} ${open ? styles.active : ''} reveal`} ref={ref}>
+    <div
+      className={`${styles.card} ${open ? styles.active : ''} reveal ${visible ? 'visible' : ''}`}
+      ref={ref}
+      style={{ '--type-color': typeStyle.color, '--type-shadow': typeStyle.shadow }}
+    >
       <div className={styles.header} onClick={() => setOpen((o) => !o)}>
         <div className={styles.left}>
-          <div className={styles.badge}>{exp.badge}</div>
+          <div className={styles.badge}><span>{exp.badge}</span></div>
           <div>
             <div className={styles.role}>{exp.role}</div>
             <div className={styles.company}>{exp.company}</div>
@@ -142,7 +156,10 @@ function ExpCard({ exp }) {
         </div>
         <div className={styles.right}>
           <div className={styles.period}>{exp.period}</div>
-          <div className={`${styles.type} ${typeClass}`}>{exp.typeLabel}</div>
+          <div className={styles.metaRow}>
+            <span className={styles.projCount}>{projectCount} projet{projectCount > 1 ? 's' : ''}</span>
+            <div className={`${styles.type} ${typeClass}`}>{exp.typeLabel}</div>
+          </div>
         </div>
         <span className={`${styles.arrow} ${open ? styles.arrowOpen : ''}`}>›</span>
       </div>
@@ -167,7 +184,7 @@ function ExpCard({ exp }) {
 
 export default function Experience() {
   return (
-    <section id="experience" className={styles.section}>
+    <section id="experience" className={`${styles.section} section-light`}>
       <SectionLabel>03 — Expérience</SectionLabel>
       <h2 className={styles.title}>Mon <em>parcours</em></h2>
       <div className={styles.cards}>

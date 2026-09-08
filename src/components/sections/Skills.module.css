@@ -1,69 +1,217 @@
 .section {
-  padding: 7rem 3rem;
+  padding: 3rem 3rem 7rem;
   background: var(--surface);
   position: relative;
   z-index: 1;
+  overflow: hidden;
 }
 .title {
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
-  margin-bottom: 3.5rem;
+  margin-bottom: 1rem;
 }
 .title em { font-style: normal; color: var(--accent); }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+.subtitle {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 4rem;
 }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 1.75rem;
+
+.constellation {
   position: relative;
-  overflow: hidden;
-  transition: all 0.4s;
-  cursor: default;
+  display: grid;
+  grid-template-columns: 1fr 72px 1fr;
+  align-items: stretch;
+  gap: 0 2.25rem;
 }
-.card::before {
+.column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.25rem;
+}
+
+/* central spine, echoing the circuit-board look of the reference image */
+.spine {
+  position: relative;
+}
+.spine::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s;
+  top: 6%;
+  bottom: 6%;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--accent) 20%,
+    var(--accent2) 50%,
+    var(--accent3) 80%,
+    transparent
+  );
+  opacity: 0.45;
 }
-.card:hover {
-  border-color: rgba(255,45,120,0.4);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  position: relative;
 }
-.card:hover::before { transform: scaleX(1); }
-.icon { font-size: 1.5rem; margin-bottom: 1rem; }
-.cardTitle {
-  font-size: 0.85rem;
+.card.right { flex-direction: row-reverse; text-align: right; }
+
+.hex {
+  flex: none;
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-color);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  transition: transform 0.3s;
+  filter:
+    drop-shadow(0 0 8px var(--card-color))
+    drop-shadow(0 0 16px var(--card-color));
+}
+.hex::before {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  background: var(--surface);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+.hex span {
+  position: relative;
+  z-index: 1;
+  font-size: 1.15rem;
+  font-family: var(--font-mono);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--card-color);
+  text-shadow: 0 0 8px var(--card-color);
+}
+.card:hover .hex { transform: scale(1.08); }
+
+.content { position: relative; flex: 1; min-width: 0; padding-top: 0.35rem; }
+
+/* branch connecting each card to the central spine/chip */
+.content::after {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  width: 72px;
+  height: 2px;
+  background: var(--card-color);
+  box-shadow: 0 0 8px var(--card-color);
+  opacity: 0.85;
+}
+.card.left .content::after { right: -72px; }
+.card.right .content::after { left: -72px; }
+
+.trace {
+  position: absolute;
+  top: 1.6rem;
+  width: 22px;
+  height: 18px;
+  transform: translateY(-50%);
+  animation: traceFloat 2.6s ease-in-out infinite;
+}
+.card.left .trace { right: -61px; }
+.card.right .trace { left: -61px; transform: translateY(-50%) scaleX(-1); }
+
+.traceButterfly {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--card-color);
+  filter: drop-shadow(0 0 5px var(--card-color)) drop-shadow(0 0 10px var(--card-color));
+}
+.wingLeft,
+.wingRight {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center right;
+  animation: traceFlap 1.4s ease-in-out infinite;
+}
+.wingRight {
+  transform-origin: center left;
+}
+
+@keyframes traceFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.32); }
+}
+@keyframes traceFloat {
+  0%, 100% { transform: translateY(-50%) translateY(0); }
+  50% { transform: translateY(-50%) translateY(-3px); }
+}
+.card.right .trace { animation-name: traceFloatRight; }
+@keyframes traceFloatRight {
+  0%, 100% { transform: translateY(-50%) scaleX(-1) translateY(0); }
+  50% { transform: translateY(-50%) scaleX(-1) translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace,
+  .wingLeft,
+  .wingRight { animation: none; }
+}
+
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--card-color);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
   color: var(--text);
 }
-.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tag {
-  padding: 0.3rem 0.75rem;
-  background: rgba(255,45,120,0.06);
-  border: 1px solid rgba(255,45,120,0.12);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  transition: all 0.3s;
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.5em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--card-color);
+  box-shadow: 0 0 6px var(--card-color);
 }
-.card:hover .tag {
-  border-color: rgba(255,45,120,0.25);
-  color: var(--accent);
+.card.right .list li { padding-left: 0; padding-right: 1.1rem; }
+.card.right .list li::before { left: auto; right: 0; }
+
+@media (max-width: 900px) {
+  .constellation {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+  .column { gap: 2.25rem; }
+  .spine { display: none; }
+  .card, .card.right {
+    flex-direction: row;
+    text-align: left;
+  }
+  .card .content::after,
+  .card .trace { display: none; }
+  .card.right .list li { padding-left: 1.1rem; padding-right: 0; }
+  .card.right .list li::before { left: 0; right: auto; }
 }
-@media (max-width: 768px) { .section { padding: 5rem 1.5rem; } }
+@media (max-width: 768px) { .section { padding: 2.5rem 1.5rem 5rem; } }

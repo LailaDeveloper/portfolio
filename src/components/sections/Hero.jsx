@@ -1,6 +1,5 @@
 import { useParticleCanvas } from '../../hooks/useParticleCanvas';
 import { useTypedText } from '../../hooks/useTypedText';
-import HeroLogoSVG from '../ui/HeroLogoSVG';
 import styles from './Hero.module.css';
 
 export default function Hero() {
@@ -13,7 +12,7 @@ export default function Hero() {
       <div className={styles.gridOverlay} />
       <section className={styles.hero} id="hero">
         <div className={styles.content}>
-          <div className={styles.tag}>Full Stack Software Engineer</div>
+          <div className={styles.tag}><span className={styles.tagText}>Full Stack Software Engineer</span></div>
           <h1 className={styles.name}>
             <span className={styles.first}>Laila</span>
             <span className={`${styles.last} ${styles.glitch}`} data-text="Libourki">Libourki</span>
@@ -32,12 +31,18 @@ export default function Hero() {
           </div>
         </div>
         <div className={styles.logoWrap}>
-          <HeroLogoSVG />
+          <img
+            src={`${import.meta.env.BASE_URL}logo_laila.png`}
+            alt="Logo Laila Libourki"
+            className={styles.logoImg}
+          />
         </div>
-        <div className={styles.scroll}>
-          <div className={styles.scrollLine} />
-          Scroll
-        </div>
+        <a href="#about" className={styles.scroll} aria-label="Défiler vers la section suivante">
+          <svg className={styles.scrollArrow} width="18" height="28" viewBox="0 0 18 28" fill="none" aria-hidden="true">
+            <path className={styles.chevron1} d="M2 2L9 9L16 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path className={styles.chevron2} d="M2 12L9 19L16 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
       </section>
     </>
   );

@@ -1,5 +1,5 @@
 .section {
-  padding: 7rem 3rem;
+  padding: 3rem 3rem 7rem;
   position: relative;
   z-index: 1;
 }
@@ -15,9 +15,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5rem;
-  align-items: center;
+  align-items: start;
 }
-.photoCol { position: relative; }
+.photoCol { position: relative; margin-left: 2rem; }
 .photoWrapper {
   position: relative;
   width: 320px; height: 400px;
@@ -67,25 +67,11 @@
   line-height: 1.9;
   font-size: 1rem;
   margin-bottom: 1.5rem;
-}
-.langs {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-.langTag {
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: rgba(255,45,120,0.04);
+  text-align: justify;
 }
 @media (max-width: 768px) {
-  .section { padding: 5rem 1.5rem; }
+  .section { padding: 2.5rem 1.5rem 5rem; }
   .grid { grid-template-columns: 1fr; gap: 3rem; }
+  .photoCol { margin-left: 0; }
   .photoWrapper { width: 260px; height: 320px; margin: 0 auto; }
 }

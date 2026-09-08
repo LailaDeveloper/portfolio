@@ -1,0 +1,64 @@
+.svg {
+  width: clamp(190px, 26vw, 320px);
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.svg.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.leftWing,
+.rightWing,
+.body {
+  transition: transform 1.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
+}
+
+.split .leftWing {
+  transform: translateX(-220px);
+}
+.split .rightWing {
+  transform: translateX(220px);
+}
+.split .body {
+  opacity: 0.1;
+}
+
+/* wings open much further once the full name completes, clearing the
+   whole "Laila Libourki" line — the wing's narrowest point sits at the
+   same height as the text, so this stays a pure horizontal move */
+.splitWide .leftWing {
+  transform: translateX(-950px);
+}
+.splitWide .rightWing {
+  transform: translateX(950px);
+}
+
+@media (max-width: 640px) {
+  .split .leftWing {
+    transform: translateX(-140px);
+  }
+  .split .rightWing {
+    transform: translateX(140px);
+  }
+  .splitWide .leftWing {
+    transform: translateX(-480px);
+  }
+  .splitWide .rightWing {
+    transform: translateX(480px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg {
+    transition: opacity 0.5s ease;
+  }
+  .leftWing,
+  .rightWing,
+  .body {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+}

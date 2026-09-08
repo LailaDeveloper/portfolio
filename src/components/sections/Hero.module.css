@@ -19,7 +19,7 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 0 3rem;
+  padding: 8rem 3rem 3rem;
   position: relative;
   overflow: hidden;
   justify-content: space-between;
@@ -27,6 +27,8 @@
   z-index: 1;
 }
 .content {
+  flex: 1 1 480px;
+  min-width: 0;
   max-width: 800px;
   animation: fadeUp 1s ease both;
 }
@@ -41,6 +43,7 @@
   align-items: center;
   gap: 0.8rem;
 }
+.tagText { min-width: 0; }
 .tag::before {
   content: '';
   display: inline-block;
@@ -48,7 +51,7 @@
   background: var(--accent);
 }
 .name {
-  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-size: clamp(2.25rem, 9vw, 7rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.03em;
@@ -71,13 +74,23 @@
   animation: glitch1 3.5s infinite;
   color: var(--accent2);
   clip-path: polygon(0 20%,100% 20%,100% 40%,0 40%);
-  opacity: 0.5;
+  opacity: 0;
 }
 .glitch::after {
   animation: glitch2 3.5s infinite;
   color: var(--accent);
   clip-path: polygon(0 60%,100% 60%,100% 80%,0 80%);
-  opacity: 0.5;
+  opacity: 0;
+}
+@keyframes glitch1 {
+  0%, 94%, 100% { opacity: 0; transform: translateX(0); }
+  95% { opacity: 0.6; transform: translateX(-4px); }
+  97% { opacity: 0.6; transform: translateX(4px); }
+}
+@keyframes glitch2 {
+  0%, 94%, 100% { opacity: 0; transform: translateX(0); }
+  95% { opacity: 0.6; transform: translateX(4px); }
+  97% { opacity: 0.6; transform: translateX(-4px); }
 }
 .title {
   font-family: var(--font-mono);
@@ -102,7 +115,7 @@
 .btnPrimary {
   padding: 0.85rem 2rem;
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
@@ -136,32 +149,60 @@
   transform: translateY(-2px);
 }
 .logoWrap {
-  flex: 0 0 500px;
+  flex: 1 1 500px;
+  min-width: 240px;
   display: flex;
   align-items: center;
   justify-content: center;
   animation: fadeUp 1.2s ease 0.3s both;
+}
+.logoImg {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  filter: drop-shadow(0 0 40px rgba(255, 45, 120, 0.25));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+.logoImg:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 55px rgba(255, 45, 120, 0.35));
 }
 .scroll {
   position: absolute;
   bottom: 2.5rem; left: 50%;
   transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
   color: var(--muted);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
   animation: fadeUp 1.5s ease 0.5s both;
+  transition: color 0.3s, transform 0.3s;
 }
-.scrollLine {
-  width: 1px; height: 50px;
-  background: linear-gradient(to bottom, var(--accent), transparent);
-  animation: scrollAnim 1.5s ease-in-out infinite;
+.scroll:hover {
+  color: var(--accent);
+  transform: translateX(-50%) translateY(-3px);
 }
-@media (max-width: 1024px) { .logoWrap { flex: 0 0 380px; } }
+.scrollArrow {
+  color: var(--accent);
+  overflow: visible;
+  animation: arrowBounce 1.6s ease-in-out infinite;
+}
+.chevron1, .chevron2 {
+  transform-origin: center;
+  animation: chevronFade 1.6s ease-in-out infinite;
+}
+.chevron1 { animation-delay: 0s; }
+.chevron2 { animation-delay: 0.35s; }
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+@keyframes chevronFade {
+  0% { opacity: 0.15; transform: translateY(-4px); }
+  50% { opacity: 1; transform: translateY(2px); }
+  100% { opacity: 0.15; transform: translateY(8px); }
+}
+@media (max-width: 1024px) { .logoWrap { flex: 1 1 340px; min-width: 200px; } }
 @media (max-width: 900px) { .logoWrap { display: none; } }
-@media (max-width: 768px) { .hero { padding: 0 1.5rem; } }
+@media (max-width: 768px) { .hero { padding: 7.5rem 1.5rem 3rem; } }
