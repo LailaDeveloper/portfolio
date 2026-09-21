@@ -6,12 +6,12 @@ import styles from './Skills.module.css';
 const palette = ['accent', 'accent2', 'accent3'];
 
 function SkillCard({ icon, title, tags, delay, colorVar, side }) {
-  const [ref, visible] = useScrollReveal();
+  const [ref, visible] = useScrollReveal({ once: false });
   return (
     <div
-      className={`${styles.card} ${styles[side]} reveal ${visible ? 'visible' : ''}`}
+      className={`${styles.card} ${styles[side]} ${visible ? styles.visible : ''}`}
       ref={ref}
-      style={{ animationDelay: delay, '--card-color': `var(--${colorVar})` }}
+      style={{ '--delay': delay, '--card-color': `var(--${colorVar})` }}
     >
       <div className={styles.hex}><span>{icon}</span></div>
       <div className={styles.content}>
@@ -39,7 +39,10 @@ export default function Skills() {
   const left = [];
   const right = [];
   skills.forEach((s, i) => {
-    const entry = { ...s, colorVar: palette[i % palette.length] };
+    // Delay from the global index (not the per-column one) so the wave
+    // reads top-to-bottom across both columns instead of resetting on
+    // each side.
+    const entry = { ...s, colorVar: palette[i % palette.length], delay: `${i * 0.14}s` };
     (i % 2 === 0 ? left : right).push(entry);
   });
 
@@ -52,14 +55,14 @@ export default function Skills() {
       </p>
       <div className={styles.constellation}>
         <div className={styles.column}>
-          {left.map((s, i) => (
-            <SkillCard key={s.title} {...s} delay={`${i * 0.15}s`} side="left" />
+          {left.map((s) => (
+            <SkillCard key={s.title} {...s} side="left" />
           ))}
         </div>
         <div className={styles.spine} aria-hidden="true" />
         <div className={styles.column}>
-          {right.map((s, i) => (
-            <SkillCard key={s.title} {...s} delay={`${i * 0.15 + 0.1}s`} side="right" />
+          {right.map((s) => (
+            <SkillCard key={s.title} {...s} side="right" />
           ))}
         </div>
       </div>

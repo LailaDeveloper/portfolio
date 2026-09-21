@@ -59,12 +59,18 @@
 }
 
 .card {
+  --slide-x: -46px;
   display: flex;
   align-items: flex-start;
   gap: 1.1rem;
   position: relative;
+  opacity: 0;
+  transform: translateX(var(--slide-x));
+  transition: opacity 0.7s cubic-bezier(0.16, 0.84, 0.44, 1) var(--delay),
+              transform 0.7s cubic-bezier(0.16, 0.84, 0.44, 1) var(--delay);
 }
-.card.right { flex-direction: row-reverse; text-align: right; }
+.card.right { flex-direction: row-reverse; text-align: right; --slide-x: 46px; --li-slide: 10px; }
+.card.visible { opacity: 1; transform: translateX(0); }
 
 .hex {
   flex: none;
@@ -80,7 +86,12 @@
   filter:
     drop-shadow(0 0 8px var(--card-color))
     drop-shadow(0 0 16px var(--card-color));
+  opacity: 0;
+  transform: scale(0.3) rotate(-25deg);
+  transition: opacity 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--delay) + 0.32s),
+              transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--delay) + 0.32s);
 }
+.card.visible .hex { opacity: 1; transform: scale(1) rotate(0deg); }
 .hex::before {
   content: '';
   position: absolute;
@@ -111,9 +122,12 @@
   background: var(--card-color);
   box-shadow: 0 0 8px var(--card-color);
   opacity: 0.85;
+  transform: scaleX(0);
+  transition: transform 0.5s ease calc(var(--delay) + 0.1s);
 }
-.card.left .content::after { right: -72px; }
-.card.right .content::after { left: -72px; }
+.card.left .content::after { right: -72px; transform-origin: left; }
+.card.right .content::after { left: -72px; transform-origin: right; }
+.card.visible .content::after { transform: scaleX(1); }
 
 .trace {
   position: absolute;
@@ -122,7 +136,10 @@
   height: 18px;
   transform: translateY(-50%);
   animation: traceFloat 2.6s ease-in-out infinite;
+  opacity: 0;
+  transition: opacity 0.5s ease calc(var(--delay) + 0.58s);
 }
+.card.visible .trace { opacity: 1; }
 .card.left .trace { right: -61px; }
 .card.right .trace { left: -61px; transform: translateY(-50%) scaleX(-1); }
 
@@ -162,6 +179,11 @@
   .trace,
   .wingLeft,
   .wingRight { animation: none; }
+  .card, .hex, .content::after, .cardTitle, .list li, .trace {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .cardTitle {
@@ -171,7 +193,12 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 0.7rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease calc(var(--delay) + 0.42s),
+              transform 0.5s ease calc(var(--delay) + 0.42s);
 }
+.card.visible .cardTitle { opacity: 1; transform: translateY(0); }
 
 .list {
   list-style: none;
@@ -184,6 +211,9 @@
   padding-left: 1.1rem;
   font-size: 0.88rem;
   color: var(--text);
+  opacity: 0;
+  transform: translateX(var(--li-slide, -10px)) scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 .list li::before {
   content: '';
@@ -196,6 +226,15 @@
 }
 .card.right .list li { padding-left: 0; padding-right: 1.1rem; }
 .card.right .list li::before { left: auto; right: 0; }
+
+/* Each tag lights up along the circuit, one after another. */
+.card.visible .list li { opacity: 1; transform: translateX(0) scale(1); }
+.card.visible .list li:nth-child(1) { transition-delay: calc(var(--delay) + 0.52s); }
+.card.visible .list li:nth-child(2) { transition-delay: calc(var(--delay) + 0.6s); }
+.card.visible .list li:nth-child(3) { transition-delay: calc(var(--delay) + 0.68s); }
+.card.visible .list li:nth-child(4) { transition-delay: calc(var(--delay) + 0.76s); }
+.card.visible .list li:nth-child(5) { transition-delay: calc(var(--delay) + 0.84s); }
+.card.visible .list li:nth-child(6) { transition-delay: calc(var(--delay) + 0.92s); }
 
 @media (max-width: 900px) {
   .constellation {

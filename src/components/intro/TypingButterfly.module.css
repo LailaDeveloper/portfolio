@@ -1,0 +1,111 @@
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 24px;
+  color: var(--accent, #FF2D78);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  will-change: transform;
+  z-index: 6;
+  opacity: 1;
+}
+.cursor.hidden {
+  opacity: 0;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 8px rgba(255, 45, 120, 0.35));
+}
+.wingLeft,
+.wingRight {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center right;
+  animation: flap 0.42s ease-in-out infinite;
+}
+.wingRight {
+  transform-origin: center left;
+}
+
+@keyframes flap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.4); }
+}
+
+/* landing on a key: a quick "peck" instead of the steady flap */
+.pressed .wingLeft,
+.pressed .wingRight {
+  animation: peck 0.26s ease;
+}
+@keyframes peck {
+  0% { transform: scaleX(1) translateY(0); }
+  45% { transform: scaleX(0.3) translateY(2px); }
+  100% { transform: scaleX(1) translateY(0); }
+}
+
+/* resting beside the finished name: slow, calm flap */
+.settled .wingLeft,
+.settled .wingRight {
+  animation-duration: 1.8s;
+}
+
+/* soft glow ring, pulses outward on each keystroke */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 78%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: none;
+}
+.pressed .ring {
+  animation: ring 0.5s ease-out;
+}
+@keyframes ring {
+  0% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(4.5); }
+}
+
+/* tiny particle burst on each keystroke */
+.particles {
+  position: absolute;
+  left: 50%;
+  top: 78%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.particles span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+}
+.pressed .particles span {
+  animation: particleOut 0.55s ease-out forwards;
+}
+.particles span:nth-child(1) { animation-delay: 0s; }
+.particles span:nth-child(2) { animation-delay: 0.03s; }
+.particles span:nth-child(3) { animation-delay: 0.06s; }
+
+@keyframes particleOut {
+  0% { opacity: 0.75; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { transition: opacity 0.3s ease; }
+  .wingLeft, .wingRight, .ring, .particles span { animation: none !important; }
+}

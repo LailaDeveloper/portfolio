@@ -4,7 +4,7 @@ export const experiences = [
     badge: '🏢',
     role: 'Ingénieure Logiciel Full Stack',
     company: 'DBM Group · Mohammedia, Maroc',
-    period: 'Juil 2025 — Juin 2026',
+    period: 'Juil 2025 — Présent',
     type: 'full',
     typeLabel: 'Poste',
     defaultOpen: true,
@@ -39,7 +39,7 @@ export const experiences = [
       },
       {
         name: 'Déploiement & CI/CD',
-        image: '/images/projects/cicd.png',
+        hideFromGallery: true,
         desc: 'Pipelines CI/CD et orchestration de conteneurs pour les environnements dev et prod.',
         tech: ['GitHub Actions', 'Docker Swarm', 'Docker Compose'],
       },
@@ -57,7 +57,7 @@ export const experiences = [
     projects: [
       {
         name: 'Plateforme ITSM',
-        image: '/images/projects/itsm.png',
+        image: '/images/projects/itsmproject.png',
         desc: 'Solution web basée sur Keycloak pour la gestion des services informatiques. APIs REST sécurisées et architecture backend modulaire en couches.',
         tech: ['Spring Boot', 'React', 'MySQL', 'Keycloak', 'JWT', 'CI/CD'],
       },
@@ -93,7 +93,7 @@ export const experiences = [
     projects: [
       {
         name: 'Plateforme Eco-design',
-        image: '/images/projects/eco-design.png',
+        image: '/images/projects/endosmartproject.png',
         desc: "Développement d'une plateforme d'évaluation des impacts environnementaux permettant à l'administrateur de gérer les bases de données (matériaux, références, éléments) avec import/export Excel.",
         tech: ['Laravel', 'React', 'MySQL', 'Bootstrap'],
       },
@@ -117,7 +117,6 @@ export const experiences = [
       },
       {
         name: 'Formation initiale Java',
-        image: '/images/projects/java-training.png',
         desc: "Introduction au langage Java au sein du stage — premiers concepts de programmation orientée objet, syntaxe et logique de développement.",
         tech: ['Java'],
       },

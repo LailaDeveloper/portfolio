@@ -3,6 +3,7 @@
   background: var(--surface);
   position: relative;
   z-index: 1;
+  overflow: hidden;
 }
 .title {
   font-size: clamp(2rem, 5vw, 3.5rem);
@@ -12,50 +13,250 @@
   margin-bottom: 3.5rem;
 }
 .title em { font-style: normal; color: var(--accent); }
-.eduGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-.eduCard {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  padding: 2rem;
+
+/* ═══════════════════════════════════════
+   TWO PARALLEL COLUMNS — diplômes / certifications & publications
+═══════════════════════════════════════ */
+.groups {
   position: relative;
-  overflow: hidden;
-  transition: all 0.4s;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 3rem;
 }
-.eduCard::after {
-  content: '';
+.group { position: relative; min-width: 0; }
+
+.stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+/* Rail running behind both cards' badges, in the same spot as the divider
+   inside each card — reads as one continuous line the badges sit on. */
+.stackLine {
   position: absolute;
-  bottom: 0; right: 0;
-  width: 80px; height: 80px;
-  background: linear-gradient(135deg, transparent 50%, rgba(255,45,120,0.05) 50%);
-  pointer-events: none;
+  top: 27px;
+  bottom: 27px;
+  left: calc(1.85rem + 25px);
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent2), var(--accent3));
+  opacity: 0.25;
+  z-index: 0;
 }
-.eduCard:hover { border-color: rgba(255,45,120,0.35); transform: translateY(-4px); }
-.degree { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-.eduTitle { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4; }
-.school { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
-.year { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent2); }
-.certSection { margin-top: 4rem; }
-.certGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
-.certCard {
+
+/* ═══════════════════════════════════════
+   CARD — shared by education + certification/publication entries
+═══════════════════════════════════════ */
+.card {
   background: var(--surface2);
   border: 1px solid var(--border);
-  padding: 1.5rem;
+  padding: 1.85rem;
   display: flex;
-  gap: 1rem;
   align-items: flex-start;
-  transition: all 0.4s;
+  gap: 1.4rem;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease var(--delay, 0s),
+    transform 0.7s ease var(--delay, 0s),
+    border-color 0.4s,
+    box-shadow 0.4s;
 }
-.certCard:hover { border-color: rgba(0,255,178,0.35); transform: translateY(-3px); }
-.certIcon {
-  width: 40px; height: 40px;
-  min-width: 40px;
-  background: rgba(0,255,178,0.1);
-  border: 1px solid rgba(0,255,178,0.2);
+.card.visible { opacity: 1; transform: translateY(0); }
+.card:hover {
+  border-color: var(--type-color);
+  box-shadow: 0 18px 44px var(--type-shadow);
+}
+
+/* Hexagon badge — same two-layer trick as the Experience/Skills hex icons */
+.badge {
+  position: relative;
+  width: 50px; height: 50px;
+  min-width: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  background: var(--type-color, var(--accent));
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  box-shadow: 0 6px 16px var(--type-shadow, rgba(255,45,120,0.18));
+  transition: transform 0.3s, box-shadow 0.3s;
 }
-.certName { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.4; }
-.certSource { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  background: #ffffff;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+.badge span {
+  position: relative;
+  z-index: 1;
+  font-size: 1.15rem;
+  font-family: var(--font-mono);
+}
+.badgeLogo {
+  position: relative;
+  z-index: 1;
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+}
+.card:hover .badge {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 8px 22px var(--type-shadow, rgba(255,45,120,0.28));
+}
+
+/* Thin vertical separator between the badge and the text block. */
+.divider {
+  align-self: stretch;
+  width: 1px;
+  flex: none;
+  background: linear-gradient(to bottom, transparent, var(--type-color), transparent);
+  opacity: 0.5;
+}
+
+.cardText { min-width: 0; }
+.degree { font-family: var(--font-mono); font-size: 0.7rem; color: var(--type-color); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.cardTitle { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4; color: var(--text); }
+.cardMeta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+.cardDate { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); opacity: 0.85; }
+
+/* Techno note card — thin accent border, two corners cut, small quote
+   glyph in the corner, echoing the clipped-corner language used on the
+   Hero buttons and the hex badges above. */
+.quoteCard {
+  /* Anchored to this column's own last card (not the section's bottom
+     edge), so the gap stays tight even though the other column is taller.
+     Absolute + the section's reserved bottom padding means it doesn't
+     add any height of its own. */
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 1rem);
+  right: 0;
+  width: max-content;
+  padding: 0.85rem 1.3rem 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--surface2) 88%, var(--accent)),
+    color-mix(in srgb, var(--surface2) 94%, var(--accent2)));
+  border: 1px solid var(--accent);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow:
+    0 0 16px rgba(255, 45, 120, 0.3),
+    0 0 40px rgba(255, 45, 120, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.35);
+  animation: quoteGlow 3.2s ease-in-out infinite;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+}
+.quoteCard:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 22px rgba(255, 45, 120, 0.45),
+    0 0 54px rgba(255, 45, 120, 0.2),
+    0 14px 32px rgba(0, 0, 0, 0.4);
+}
+/* Light sweeping across the card on a loop — the "brillant" touch. */
+.quoteCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.16) 55%,
+    transparent 70%);
+  transform: translateX(-130%);
+  animation: quoteShine 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes quoteGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(255, 45, 120, 0.3),
+      0 0 40px rgba(255, 45, 120, 0.14),
+      0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(255, 45, 120, 0.48),
+      0 0 52px rgba(255, 45, 120, 0.22),
+      0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+@keyframes quoteShine {
+  0%, 15% { transform: translateX(-130%); }
+  45%, 100% { transform: translateX(130%); }
+}
+
+.quoteMark {
+  position: relative;
+  flex: none;
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(255, 45, 120, 0.6));
+}
+.quoteText {
+  position: relative;
+  padding-top: 0.3rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════
+   BUTTERFLIES — a few, hand-placed, very light-footed
+═══════════════════════════════════════ */
+.butterflies { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.butterfly {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px currentColor);
+  opacity: 0.55;
+  animation: butterflyFloat 4.5s ease-in-out infinite;
+}
+.wingLeft, .wingRight {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center right;
+  animation: butterflyFlap 1.6s ease-in-out infinite;
+}
+.wingRight { transform-origin: center left; }
+@keyframes butterflyFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.34); }
+}
+@keyframes butterflyFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@media (max-width: 900px) {
+  .groups { grid-template-columns: 1fr; gap: 3rem; }
+  /* No side padding wide enough to tuck the note into on a stacked
+     mobile layout — let it flow in place instead of floating. */
+  .quoteCard { position: static; margin: 2.5rem auto 0; top: auto; right: auto; width: auto; max-width: 300px; }
+  .quoteText { white-space: normal; }
+}
 @media (max-width: 768px) { .section { padding: 2.5rem 1.5rem 5rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: border-color 0.4s, box-shadow 0.4s; opacity: 1; transform: none; }
+  .butterfly, .wingLeft, .wingRight { animation: none; }
+  .quoteCard { animation: none; }
+  .quoteCard::after { display: none; }
+}

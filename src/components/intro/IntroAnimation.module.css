@@ -24,17 +24,83 @@
   justify-content: center;
 }
 
-.textLayer {
-  position: absolute;
-  inset: 0;
+/* ── composition: the </> tag stays put, the keyboard grows/shrinks below it ── */
+.composition {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+/* ── the "</>" tag — permanent, the butterfly fills it in from the inside ── */
+.tag {
   display: flex;
   align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--accent, #FF2D78);
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  text-shadow: 0 10px 32px rgba(255, 45, 120, 0.18);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), font-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tagIn {
+  opacity: 1;
+  transform: scale(1);
+}
+.tagCompact {
+  font-size: clamp(1.5rem, 5.2vw, 2.7rem);
+}
+
+.tagName {
+  white-space: pre;
+}
+.tagNameDark {
+  color: #211f1c;
+}
+
+.tagImgSlot {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  pointer-events: none;
+  width: 1.9em;
+  margin: 0 0.06em;
+}
+.tagImg {
+  width: 1.8em;
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 4px 12px rgba(255, 45, 120, 0.25));
+  animation: tagImgIn 0.5s ease forwards;
+}
+@keyframes tagImgIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── keyboard wrapper: fades AND collapses so the tag re-centers at the end ── */
+.keyboardStage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  opacity: 0;
+  max-height: 260px;
+  overflow: hidden;
+  transition: opacity 0.6s ease, max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.keyboardStageVisible {
+  opacity: 1;
+}
+.keyboardStageOut {
+  opacity: 0;
+  max-height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root {
-    transition: opacity 0.5s ease;
-  }
+  .root { transition: opacity 0.5s ease; }
+  .tag, .keyboardStage { transition: opacity 0.4s ease; }
 }

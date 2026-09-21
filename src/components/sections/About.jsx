@@ -3,12 +3,15 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './About.module.css';
 
 export default function About() {
-  const [ref, visible] = useScrollReveal();
+  const [headRef, headVisible] = useScrollReveal({ once: false });
+  const [ref, visible] = useScrollReveal({ once: false });
   return (
     <section id="about" className={`${styles.section} section-light`}>
-      <SectionLabel>01 — À propos</SectionLabel>
-      <h2 className={styles.title}>Qui <em>suis-je</em> ?</h2>
-      <div className={`${styles.grid} reveal ${visible ? 'visible' : ''}`} ref={ref}>
+      <div className={`reveal ${headVisible ? 'visible' : ''}`} ref={headRef}>
+        <SectionLabel>01 — À propos</SectionLabel>
+        <h2 className={styles.title}>Qui <em>suis-je</em> ?</h2>
+      </div>
+      <div className={`${styles.grid} ${visible ? styles.visible : ''}`} ref={ref}>
         <div className={styles.photoCol}>
           <div className={styles.photoWrapper}>
             <img src={`${import.meta.env.BASE_URL}photo.jpg`} alt="Laila Libourki" className={styles.photo} />
